@@ -1,0 +1,7 @@
+arm: mlp_l
+head_init_mult: 0.3216793816926934
+lr: 0.007659819194439984
+median_val_nrmse: 0.015766131225973368
+task: coulomb
+val_nrmse: 0.01153908638904492
+weight_decay: 0.008552458714058152

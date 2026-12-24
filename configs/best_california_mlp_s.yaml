@@ -1,0 +1,7 @@
+arm: mlp_s
+head_init_mult: 0.20778506060207105
+lr: 0.009660192304510573
+median_val_nrmse: 0.45960158109664917
+task: california
+val_nrmse: 0.45278947552045185
+weight_decay: 0.008594667642825508

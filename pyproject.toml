@@ -1,0 +1,17 @@
+[project]
+name = "e012-wavkan-regression"
+version = "0.1.0"
+description = "ExperimentsAI E000012: wavelet-KAN vs MLP on tabular and scientific regression"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "scipy",
+    "pyyaml",
+    "scikit-learn",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false

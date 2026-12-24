@@ -1,0 +1,7 @@
+arm: mlp_l
+head_init_mult: 2.6122493576662476
+lr: 0.003330862878337729
+median_val_nrmse: 1.3253324031829834
+task: diabetes
+val_nrmse: 1.1332959334055583
+weight_decay: 3.5100522737679968e-06

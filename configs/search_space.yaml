@@ -1,0 +1,18 @@
+# E000012-r2. Equal tuning budget per (task, arm): 12 random-search trials with INDEPENDENT draws per (task, arm); each trial trained
+# with 3 tuning seeds on the one tuning dataset (data seed 777) and scored by the mean validation nRMSE. Final runs: every seed
+# also gets new data (synthetic tasks) or a new train/val/test split (real tasks), data seed = final_data_seed_base + seed.
+sampler_seed: 20261223
+n_trials: 12
+steps: 1500               # full-batch AdamW, cosine schedule, fp32
+tune_seeds: [1000, 1001, 1002]
+final_data_seed_base: 100
+lr:             {low: 1.0e-3, high: 3.0e-2}
+weight_decay:   {low: 1.0e-6, high: 1.0e-2}
+head_init_mult: {low: 0.1,    high: 3.0}
+final_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+tasks: [california, diabetes, gauss, relmom, coulomb, planck]
+arms:
+  mlp_s: "MLP, 2 hidden layers width 64 (SiLU), about 4.5-5k parameters (baseline, small)"
+  wav_s: "Wav-KAN, 2 layers, width chosen to match the MLP parameter count"
+  mlp_l: "ablation family: MLP width 128"
+  wav_l: "ablation family: Wav-KAN matched to mlp_l"

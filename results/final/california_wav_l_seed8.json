@@ -1,0 +1,16 @@
+{
+ "task": "california",
+ "arm": "wav_l",
+ "seed": 8,
+ "data_seed": 108,
+ "cfg": {
+  "lr": 0.0012374576987765281,
+  "weight_decay": 0.0015395649228610998,
+  "head_init_mult": 0.15333023183422484
+ },
+ "val_nrmse": 0.44549429416656494,
+ "test_nrmse": 0.4297920763492584,
+ "train_seconds": 347.7262108829964,
+ "diverged": false,
+ "params": 17813
+}

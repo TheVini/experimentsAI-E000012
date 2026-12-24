@@ -1,0 +1,5 @@
+sync exit=0 secs=90
+smoke exit=0
+tune exit=0 secs=61025
+final exit=0 secs=70633
+analyze exit=0 secs=70649

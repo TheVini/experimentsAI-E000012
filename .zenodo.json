@@ -1,0 +1,21 @@
+{
+  "title": "E000012-r2: Wavelet-KAN vs MLP on tabular and scientific regression benchmarks (revised version r2)",
+  "upload_type": "dataset",
+  "description": "Version 1 reported that a Wav-KAN has 1.4-4.7 times lower error than a parameter-matched MLP on three of four physics formulas, is worse on Coulomb's law, and is about equal on two real regression datasets. We repeat it with independent tuning draws per task and arm, three tuning seeds and new data for each of ten final seeds. On the primary family five of six verdicts agree with version 1: Wav-KAN better on gauss (ratio 0.25), relmom (0.47) and planck (0.45), MLP better on coulomb (1.69), equivalent on california (0.95); diabetes is equivalent here (0.99) and inconclusive in v1. At four times the parameters the Wav-KAN advantage persists on the three formulas and the Coulomb deficit becomes inconclusive. Version 1 is replicated; the Wav-KAN is about 2-120 times slower per run. Code in this record is released under the MIT License; text and results under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Gomes de Barros, Vinicius",
+      "orcid": "0009-0008-5124-9603"
+    }
+  ],
+  "keywords": [
+    "Wav-KAN",
+    "Kolmogorov-Arnold networks",
+    "parameter-matched comparison",
+    "negative results",
+    "reproducibility"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-24"
+}

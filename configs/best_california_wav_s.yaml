@@ -1,0 +1,7 @@
+arm: wav_s
+head_init_mult: 1.1249592095482064
+lr: 0.0019437604378114504
+median_val_nrmse: 0.4509236812591553
+task: california
+val_nrmse: 0.44399920105934143
+weight_decay: 0.003902484685558961

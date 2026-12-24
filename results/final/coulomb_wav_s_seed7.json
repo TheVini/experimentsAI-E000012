@@ -1,0 +1,16 @@
+{
+ "task": "coulomb",
+ "arm": "wav_s",
+ "seed": 7,
+ "data_seed": 107,
+ "cfg": {
+  "lr": 0.024257217418197148,
+  "weight_decay": 0.005094606701023971,
+  "head_init_mult": 0.15160699196374755
+ },
+ "val_nrmse": 0.01281083095818758,
+ "test_nrmse": 0.01644306629896164,
+ "train_seconds": 21.961586178003927,
+ "diverged": false,
+ "params": 4478
+}

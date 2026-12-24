@@ -1,0 +1,175 @@
+id: E000012-r2
+title: Wavelet-KAN vs MLP on tabular and scientific regression benchmarks (revised version r2)
+slug: wavkan-regression
+status: concluded
+derived_from: E000012
+techniques:
+- Wav-KAN
+- Kolmogorov-Arnold networks
+- parameter-matched comparison
+references:
+- title: 'Yu, Yu, Wang. KAN or MLP: A Fairer Comparison'
+  url: https://github.com/yu-rp/KANbeFair
+  reason: matched parameter/FLOP comparison
+- title: A Benchmarking Study of Kolmogorov-Arnold Networks on Tabular Data (arXiv:2406.14529)
+  url: https://arxiv.org/abs/2406.14529
+  reason: tabular classification
+- title: Kolmogorov-Arnold Networks in Low-Data Regimes (arXiv:2409.10463)
+  url: https://arxiv.org/abs/2409.10463
+  reason: low data
+- title: 'Wav-KAN: Wavelet Kolmogorov-Arnold Networks (arXiv:2405.12832)'
+  url: https://arxiv.org/abs/2405.12832
+  reason: wavelet KAN
+- title: 'KAN: Kolmogorov-Arnold Networks (arXiv:2404.19756)'
+  url: https://arxiv.org/abs/2404.19756
+  reason: original KAN
+- title: 'scikit-learn datasets: California Housing and diabetes'
+  url: https://scikit-learn.org/stable/datasets/real_world.html
+  reason: datasets
+- title: 'Yu et al. KAN or MLP: A Fairer Comparison (arXiv:2407.16674)'
+  url: https://arxiv.org/html/2407.16674v2
+  reason: under equal parameters KAN wins only on symbolic formulas, advantage attributed to the B-spline activation; found
+    in the 2026-12-24 search
+fields:
+- tabular regression
+- scientific machine learning
+hypothesis:
+  h1: 'Version 1 holds under a stricter protocol: the small Wav-KAN differs from the parameter-matched small MLP by at least
+    10% in geometric-mean test nRMSE on each of the six tasks (v1: better on gauss, relmom, planck; worse on coulomb; equivalent
+    on california; inconclusive on diabetes).'
+  h0: A ratio beyond +-10% is rejected only if TOST at alpha 0.05 (margin ln 1.10) shows equivalence; otherwise inconclusive.
+  preregistered_on: '2026-12-23'
+  preregistered_commit: d93e4ea
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- Wav-KAN
+- Kolmogorov-Arnold networks
+- parameter-matched comparison
+- negative results
+- reproducibility
+revision_of:
+  experiment: E000012
+  reason: Four of six tasks are noise-free closed-form formulas and only two datasets are real; the 10 seeds vary only the
+    initialization on one data split per task, so the intervals understate uncertainty about the data.
+pros:
+- Wav-KAN has 2.1-4.0x lower error than the parameter-matched MLP on 3 of 4 closed-form formulas, with new data for every
+  final seed
+- The advantage on the formulas holds at four times the parameters (0.22, 0.22 and 0.44 on gauss, relmom, planck)
+- Verdicts replicate v1 on 5 of 6 tasks under independent tuning and per-seed data variation
+cons:
+- MLP is 1.69x better on Coulomb at 4.5k parameters (v1 1.31); at 18k parameters the difference is inconclusive (0.95) where
+  v1 had the MLP 1.74x better
+- 'On the two real datasets the Wav-KAN is equivalent or only marginally better: california 0.95, diabetes 0.99 at 5k (0.86
+  at 18k)'
+- about 2-120x slower training in eager PyTorch (seconds per run on a shared GPU)
+- Four of six tasks are noise-free closed-form formulas chosen by the author
+potential_benefits: 'Guidance on where a wavelet-KAN helps in scientific regression: smooth closed-form functions with exponential
+  or rational structure, not products over a squared input'
+conclusion: 'Version 1 is replicated under the stricter protocol (independent tuning draws per task and arm, 3 tuning seeds,
+  new data for every final seed): on the primary family 5 of the 6 task verdicts agree with v1 (criterion: at least 5 of 6).
+  The Wav-KAN has 2.1-4.0 times lower error than the parameter-matched MLP on gauss, relmom and planck, the MLP is 1.69 times
+  better on coulomb, california is equivalent within +-10%, and diabetes is now equivalent (v1: inconclusive). The Wav-KAN
+  needs about 2-120 times more seconds per run in eager PyTorch.'
+abstract: 'Version 1 reported that a Wav-KAN has 1.4-4.7 times lower error than a parameter-matched MLP on three of four physics
+  formulas, is worse on Coulomb''s law, and is about equal on two real regression datasets. We repeat it with independent
+  tuning draws per task and arm, three tuning seeds and new data for each of ten final seeds. On the primary family five of
+  six verdicts agree with version 1: Wav-KAN better on gauss (ratio 0.25), relmom (0.47) and planck (0.45), MLP better on
+  coulomb (1.69), equivalent on california (0.95); diabetes is equivalent here (0.99) and inconclusive in v1. At four times
+  the parameters the Wav-KAN advantage persists on the three formulas and the Coulomb deficit becomes inconclusive. Version
+  1 is replicated; the Wav-KAN is about 2-120 times slower per run.'
+concluded_on: '2026-12-24'
+findings:
+- id: F-104
+  kind: positive
+  statement: 'With independent tuning draws, 3 tuning seeds and new data for each of 10 seeds, a Wav-KAN has lower test nRMSE
+    than a parameter-matched MLP (about 4.5-5k parameters) on three closed-form physics formulas: ratio 0.25 on gauss (95%
+    CI [0.22, 0.28]), 0.47 on relmom ([0.38, 0.57]) and 0.45 on planck ([0.40, 0.51]), Holm p < 1e-4; the ratios are 0.22,
+    0.22 and 0.44 at about 18k parameters. Replicates and supersedes F-032.'
+  leads_to: []
+  contradicted_by: []
+  supersedes:
+  - F-032
+- id: F-105
+  kind: negative
+  statement: 'Coulomb law q1*q2/r^2: the Wav-KAN is worse than the parameter-matched MLP at 4.5k parameters, ratio 1.69 (95%
+    CI [1.42, 2.02], Holm p < 1e-4; v1 1.31), but at 18k parameters the comparison is inconclusive, 0.95 ([0.80, 1.13]; v1
+    1.74 with the MLP better).'
+  leads_to: []
+  contradicted_by: []
+  supersedes:
+  - F-033
+- id: F-106
+  kind: 'null'
+  statement: 'California Housing: the Wav-KAN is equivalent to the MLP within 10% (ratio 0.95 [0.94, 0.97] at 4.8k; 0.97 [0.95,
+    1.00] at 18k parameters). Diabetes (309 training rows): equivalent at 5k (0.99 [0.94, 1.06]; v1 inconclusive), Wav-KAN
+    better at 18k (0.86 [0.78, 0.94], Holm p = 0.0055).'
+  leads_to: []
+  contradicted_by: []
+  supersedes:
+  - F-034
+ers:
+  conclusion:
+    date: '2026-12-24'
+    N: 1.5
+    E: 3.5
+    R: 3.0
+    trl: 3
+    A: 1.5
+    C: 2.0
+    justification:
+      N: Wav-KAN (arXiv:2405.12832), KAN benchmarks on tabular data and the KAN-or-MLP fair comparison (arXiv:2407.16674)
+        exist; the 2026-12-24 searches (snippet-level) found that KAN wins at equal parameters only on symbolic formulas,
+        but no Wav-KAN results on California Housing or diabetes and no parameter-matched wavelet-KAN comparison with new
+        data per seed, so the contribution is a controlled replication on four formulas and two real datasets.
+      E: '10 seeds per cell, each on its own data sample, six tasks, 12 independent tuning trials per (task, arm) with 3 tuning
+        seeds, Holm over 6 and TOST margin +-10%; the Wav-KAN advantage is confirmed on gauss, relmom and planck (ratios 0.25,
+        0.47, 0.45, Cohen''s d between -10.96 and -3.67), the MLP advantage on coulomb (1.69), and the verdicts replicate
+        version 1 on 5 of 6 tasks; diabetes is equivalent here and inconclusive in v1. Limits: noise-free formulas chosen
+        by the author and only two real datasets.'
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit d93e4ea), data from sklearn and seeded formulas;
+        about 19.5 h of summed run time on one consumer GPU shared with other jobs; one-command script, but not run from a
+        clean clone and not bit-deterministic.
+      T: 'TRL 3: experimental proof of concept on small networks.'
+      A: 'Practical rule of thumb: a small Wav-KAN is worth trying for smooth exponential or rational formulas (2-4x lower
+        error), not for products over a squared input or for real tabular data (equivalent), and it costs about 2-120x more seconds
+        per run in eager PyTorch; directly usable as a model-selection guide, limit: noise-free formulas only.'
+      C: KANs and their wavelet variants remain active in 2025-2026, with continuing fair-comparison studies.
+    search_queries:
+    - Wav-KAN wavelet Kolmogorov-Arnold network versus parameter-matched MLP tabular regression California housing diabetes
+    - Kolmogorov-Arnold network versus MLP symbolic formulas Feynman equations regression equal parameters results 2025
+  last_commit:
+    date: '2026-12-24'
+    N: 1.5
+    E: 3.5
+    R: 3.0
+    trl: 3
+    A: 1.5
+    C: 2.0
+    justification:
+      N: Wav-KAN (arXiv:2405.12832), KAN benchmarks on tabular data and the KAN-or-MLP fair comparison (arXiv:2407.16674)
+        exist; the 2026-12-24 searches (snippet-level) found that KAN wins at equal parameters only on symbolic formulas,
+        but no Wav-KAN results on California Housing or diabetes and no parameter-matched wavelet-KAN comparison with new
+        data per seed, so the contribution is a controlled replication on four formulas and two real datasets.
+      E: '10 seeds per cell, each on its own data sample, six tasks, 12 independent tuning trials per (task, arm) with 3 tuning
+        seeds, Holm over 6 and TOST margin +-10%; the Wav-KAN advantage is confirmed on gauss, relmom and planck (ratios 0.25,
+        0.47, 0.45, Cohen''s d between -10.96 and -3.67), the MLP advantage on coulomb (1.69), and the verdicts replicate
+        version 1 on 5 of 6 tasks; diabetes is equivalent here and inconclusive in v1. Limits: noise-free formulas chosen
+        by the author and only two real datasets.'
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit d93e4ea), data from sklearn and seeded formulas;
+        about 19.5 h of summed run time on one consumer GPU shared with other jobs; one-command script, but not run from a
+        clean clone and not bit-deterministic.
+      T: 'TRL 3: experimental proof of concept on small networks.'
+      A: 'Practical rule of thumb: a small Wav-KAN is worth trying for smooth exponential or rational formulas (2-4x lower
+        error), not for products over a squared input or for real tabular data (equivalent), and it costs about 2-120x more seconds
+        per run in eager PyTorch; directly usable as a model-selection guide, limit: noise-free formulas only.'
+      C: KANs and their wavelet variants remain active in 2025-2026, with continuing fair-comparison studies.
+    search_queries:
+    - Wav-KAN wavelet Kolmogorov-Arnold network versus parameter-matched MLP tabular regression California housing diabetes
+    - Kolmogorov-Arnold network versus MLP symbolic formulas Feynman equations regression equal parameters results 2025

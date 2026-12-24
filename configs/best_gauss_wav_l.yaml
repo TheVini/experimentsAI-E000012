@@ -1,0 +1,7 @@
+arm: wav_l
+head_init_mult: 0.3404542301794255
+lr: 0.013538363144853802
+median_val_nrmse: 0.003534269208709399
+task: gauss
+val_nrmse: 0.0029455975163728
+weight_decay: 5.177848328224624e-06

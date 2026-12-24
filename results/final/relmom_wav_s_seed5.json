@@ -1,0 +1,16 @@
+{
+ "task": "relmom",
+ "arm": "wav_s",
+ "seed": 5,
+ "data_seed": 105,
+ "cfg": {
+  "lr": 0.01791366262648467,
+  "weight_decay": 0.0002999717852072201,
+  "head_init_mult": 0.482727668028253
+ },
+ "val_nrmse": 0.004216490779072046,
+ "test_nrmse": 0.004181170370429754,
+ "train_seconds": 22.398005761002423,
+ "diverged": false,
+ "params": 4367
+}

@@ -1,0 +1,16 @@
+{
+ "task": "gauss",
+ "arm": "mlp_l",
+ "seed": 6,
+ "data_seed": 106,
+ "cfg": {
+  "lr": 0.027341066127541003,
+  "weight_decay": 0.0002905509788707477,
+  "head_init_mult": 0.310945750423163
+ },
+ "val_nrmse": 0.019311562180519104,
+ "test_nrmse": 0.01790928654372692,
+ "train_seconds": 4.718115412993939,
+ "diverged": false,
+ "params": 17025
+}

@@ -1,0 +1,7 @@
+arm: mlp_s
+head_init_mult: 1.5707728529250196
+lr: 0.02602448746258843
+median_val_nrmse: 0.01906312940021356
+task: relmom
+val_nrmse: 0.006758009238789479
+weight_decay: 6.321522785855091e-05
