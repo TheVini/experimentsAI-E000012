@@ -14,8 +14,8 @@ This repository is one experiment of the [experimentsAI](https://github.com/TheV
 | Conclusion | Version 1 is replicated under the stricter protocol (independent tuning draws per task and arm, 3 tuning seeds, new data for every final seed): on the primary family 5 of the 6 task verdicts agree with v1 (criterion: at least 5 of 6). The Wav-KAN has 2.1-4.0 times lower error than the parameter-matched MLP on gauss, relmom and planck, the MLP is 1.69 times better on coulomb, california is equivalent within +-10%, and diabetes is now equivalent (v1: inconclusive). The Wav-KAN needs about 2-120 times more seconds per run in eager PyTorch. |
 | Concluded on | 2026-12-24 |
 | Fields that may benefit | tabular regression, scientific machine learning |
-| Relevance at conclusion | 2.25 |
-| Relevance at last commit | 2.25 |
+| Relevance at conclusion | 2.13N 1.5 · E 3 · R 3 · T 1.25 · A 1.5 · C 2 |
+| Relevance at last commit | 2.13N 1.5 · E 3 · R 3 · T 1.25 · A 1.5 · C 2 |
 | DOI (Zenodo) | [10.5281/zenodo.25605886](https://doi.org/10.5281/zenodo.25605886) (all versions); v1.0.0: [10.5281/zenodo.25605887](https://doi.org/10.5281/zenodo.25605887) |
 | Hugging Face dataset | [Vigomba/experimentsAI-E000012](https://huggingface.co/datasets/Vigomba/experimentsAI-E000012) |
 <!-- END:index-row -->
@@ -26,7 +26,9 @@ Author: Vinicius Gomes de Barros ([ORCID 0009-0008-5124-9603](https://orcid.org/
 
 Browse all published experiments on the Hugging Face Space: [Vigomba/experimentsAI](https://huggingface.co/spaces/Vigomba/experimentsAI).
 
-Status: **concluded** · Concluded on: 2026-12-24 · ERS at conclusion: 2.25 · ERS at last commit: 2.25 · Total processing time: 19:29:54 (sum of all run durations in `logs/runs.jsonl`, smoke tests included) · Revised version (r2) of E000012, whose results stay unchanged as version 1 · Plan pre-registered by commit `d93e4ea` (pushed to `origin/exp/E000012-r2` before the first tuning or final run).
+> **ERS re-scored on 2026-12-27:** ERS at conclusion 2.25 to 2.13 (E 3.5 to 3.0). Results, code and data are unchanged; only the relevance score was revised after a review of identical score vectors (see section 5 and `experiment.yaml`, `rescored_on`). The six components (N novelty, E evidence, R reproducibility, T readiness, A applicability, C timeliness) are shown under each ERS in the tables.
+
+Status: **concluded** · Concluded on: 2026-12-24 · ERS at conclusion: 2.13 · ERS at last commit: 2.13 · Total processing time: 19:29:54 (sum of all run durations in `logs/runs.jsonl`, smoke tests included) · Revised version (r2) of E000012, whose results stay unchanged as version 1 · Plan pre-registered by commit `d93e4ea` (pushed to `origin/exp/E000012-r2` before the first tuning or final run).
 
 ## Why this revision exists
 
@@ -143,12 +145,12 @@ At four times the parameters the Wav-KAN advantage persists on gauss, relmom and
 
 ## 5. Relevance score
 
-Both dates: 2026-12-24. ERS = **2.25** (N 1.5, E 3.5, R 3.0, TRL 3 -> T 1.25, A 1.5, C 2.0).
+Both dates: 2026-12-24. ERS = **2.13** (N 1.5, E 3.0, R 3.0, TRL 3 -> T 1.25, A 1.5, C 2.0). Re-scored on 2026-12-27 (was 2.25): E evidence 3.5 to 3.0.
 
 | Criterion | Score | Justification |
 |---|---|---|
 | N novelty | 1.5 | Wav-KAN (arXiv:2405.12832), KAN benchmarks on tabular data and the KAN-or-MLP fair comparison (arXiv:2407.16674) exist; the 2026-12-24 searches (snippet-level) found that KAN wins at equal parameters only on symbolic formulas, but no Wav-KAN results on California Housing or diabetes and no parameter-matched wavelet-KAN comparison with new data per seed, so the contribution is a controlled replication on four formulas and two real datasets. |
-| E evidence | 3.5 | 10 seeds per cell, each on its own data sample, six tasks, 12 independent tuning trials per (task, arm) with 3 tuning seeds, Holm over 6 and TOST margin +-10%; the Wav-KAN advantage is confirmed on gauss, relmom and planck (ratios 0.25, 0.47, 0.45, Cohen's d between -10.96 and -3.67), the MLP advantage on coulomb (1.69), and the verdicts replicate version 1 on 5 of 6 tasks; diabetes is equivalent here and inconclusive in v1. Limits: noise-free formulas chosen by the author and only two real datasets. |
+| E evidence | 3.0 | 10 seeds per cell, each on its own data sample, six tasks, 12 independent tuning trials per (task, arm) with 3 tuning seeds, Holm over 6 and TOST margin +-10%; the Wav-KAN advantage is confirmed on gauss, relmom and planck (ratios 0.25, 0.47, 0.45, Cohen's d between -10.96 and -3.67), the MLP advantage on coulomb (1.69), and the verdicts replicate version 1 on 5 of 6 tasks; diabetes is equivalent here and inconclusive in v1. Limits: noise-free formulas chosen by the author and only two real datasets. Re-scored on 2026-12-27 from 3.5 to 3.0: the formula tasks are noise-free and chosen by the author, only two real datasets are used and one of six verdicts differs from version 1, so the evidence is not above the full-protocol level of 3. |
 | R reproducibility | 3.0 | Pinned uv.lock, committed code, plan pushed before the first run (commit d93e4ea), data from sklearn and seeded formulas; about 19.5 h of summed run time on one consumer GPU shared with other jobs; one-command script, but not run from a clean clone and not bit-deterministic. |
 | T readiness | TRL 3 (T = 1.25) | Experimental proof of concept on small networks. |
 | A applicability | 1.5 | Practical rule of thumb: a small Wav-KAN is worth trying for smooth exponential or rational formulas (2-4x lower error), not for products over a squared input or for real tabular data (equivalent), and it costs about 2-120x more seconds per run in eager PyTorch; directly usable as a model-selection guide, limit: noise-free formulas only. |
@@ -160,16 +162,16 @@ Search queries: "Wav-KAN wavelet Kolmogorov-Arnold network versus parameter-matc
 
 ### 5.1 ERS validation: PASS
 
-`tools/validate_ers.py` run on 2026-12-24: recomputes the ERS, checks that each justification cites this experiment's own evidence, and compares the six sub-scores with the previous 5 experiments to detect carried-over scores.
+`tools/validate_ers.py` run on 2026-12-27: recomputes the ERS, checks that each justification cites this experiment's own evidence, and compares the six sub-scores with the previous 5 experiments to detect carried-over scores.
 
 | Experiment | N | E | R | TRL | T | A | C | ERS (conclusion) |
 |---|---|---|---|---|---|---|---|---|
 | E000009 | 0.5 | 4.0 | 2.5 | 3 | 1.25 | 1.5 | 2.0 | 2.05 |
 | E000010 | 0.5 | 3.5 | 2.5 | 3 | 1.25 | 1.5 | 3.0 | 2.03 |
 | E000011 | 1.5 | 4.0 | 2.5 | 3 | 1.25 | 2.5 | 3.5 | 2.60 |
-| E000011-r2 | 1.5 | 4.0 | 2.5 | 3 | 1.25 | 2.5 | 3.5 | 2.60 |
+| E000011-r2 | 1.5 | 4.0 | 2.5 | 3 | 1.25 | 2.0 | 3.5 | 2.53 |
 | E000012 | 1.0 | 4.0 | 2.5 | 3 | 1.25 | 2.5 | 3.0 | 2.43 |
-| **E000012-r2 (this)** | 1.5 | 3.5 | 3.0 | 3 | 1.25 | 1.5 | 2.0 | 2.25 |
+| **E000012-r2 (this)** | 1.5 | 3.0 | 3.0 | 3 | 1.25 | 1.5 | 2.0 | 2.13 |
 
 No failure and no warning.
 
